@@ -12,7 +12,7 @@ On the PC:
 
 - Windows 10 or 11
 - A USB port that can carry data. Charge-only cables and charge-only ports will not show a picture.
-- The Windows build in this repo: unzip `VitaDock-windows.zip` and run `VitaDock-win32-x64\VitaDock.exe`
+- The Windows build on the [Releases page](https://github.com/BulbaTrainerYT/vita-dock-app/releases): unzip `VitaDock-windows.zip` and run `VitaDock-win32-x64\VitaDock.exe`
 
 On the Vita:
 
@@ -40,9 +40,8 @@ The plugin can stay loaded. It does not take over USB until you start the stream
 1. Plug the Vita into the PC with a data USB cable.
 2. On the Vita, open USB Stream Control (VUS Control).
 3. Turn streaming on with the button in that app. Leave the Vita on that screen or return to a game only if the stream stays running.
-4. On the PC, start `VitaDock.exe`.
-5. If Windows asks, allow the camera.
-6. If more than one camera is connected, choose the Vita in the device list. A built-in webcam is ignored once the Vita is saved.
+4. On the PC, start `VitaDock.exe`. The first time, stay on the setup page and press **Start Stream** when the Vita is plugged in. Allow the camera if Windows asks. Vita Dock remembers that device after this.
+5. If more than one camera is connected, choose the Vita in the device list. A built-in webcam is ignored once the Vita is saved.
 
 The PC should see a camera, usually named PSVita. The stream is the Vita's own picture, 960×544.
 
@@ -55,13 +54,15 @@ Move the mouse to show the buttons. They fade after a few seconds. The resolutio
 | Button | What it does |
 | --- | --- |
 | Full-screen | Exclusive full-screen. Press F or Esc to leave. |
-| Fit | Cycles Fit, Fill, and Integer. Integer keeps whole pixels. |
-| AI | Sharpens the picture in a 1080p-style pass. The frame stays the Vita's own shape and size on screen. Turn it off to see the raw camera. |
+| Fit | Cycles Fit, Fill, and Integer. None of these stretch the picture. Fit letterboxes, Fill crops the edges, and Integer keeps whole pixels. |
+| AI | Sharpens the picture in a 1080p-style pass. The frame stays the Vita's own shape. Turn it off to see the raw camera. |
 | USB / AUX | Picks the audio source. See below. |
 | Volume | Output level for the selected source. |
+| Mute | Silences the Vita. The slider stays where you left it. |
 | Snapshot | Saves the current frame. |
+| Rec | Records the Vita picture and the audio you are hearing. Press again, or press R, to stop and save. |
 
-Waiting-screen themes are PS4 (default), PS3, PS5, and a plain dark theme. The choice is remembered. The theme button is not shown once the picture is live.
+Waiting-screen themes are PS4 (default), PS3, PS5, PS2, PS1, and a plain dark theme. The choice is remembered. The theme button is not shown once the picture is live.
 
 ## Audio
 
@@ -71,7 +72,15 @@ USB and AUX are separate. Only the one you pick is played.
 
 **AUX.** Plug a 3.5 mm cable from the Vita headphone jack into the PC line-in or headset jack. Choose AUX, then pick that input in the device list. This skips the USB audio path, so it is the lower-delay option on a handheld PC.
 
-The connect chime is not affected by this slider.
+The connect chime is not affected by the volume slider. **Mute Connection Chime** under **Start Stream** turns that sound off. The choice is remembered.
+
+## Recording
+
+**Rec** saves the Vita's picture and whichever audio source is playing (USB or AUX), at the current volume. The on-screen buttons are not in the file. Press **Rec** again, or press R, to stop. The Windows app writes the clip to the Videos folder, in a folder named Vita Dock. The corner readout shows `REC` and the length while it is recording, then `Saved`.
+
+## Updates
+
+The setup page shows the version under **USB VIDEO**. **GitHub** at the bottom of that page opens this repository. Download a newer zip from the [Releases page](https://github.com/BulbaTrainerYT/vita-dock-app/releases). Vita Dock does not download or replace itself. What changed is in [CHANGELOG.md](CHANGELOG.md).
 
 ## If the picture does not appear
 
