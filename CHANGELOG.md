@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.0.0
+
+Everything below is new since 2.0.0. That includes 2.5.0, which was never uploaded.
+
+- Vita Dock can start with Windows, or when you sign in on Linux, and wait in the tray. The tray icon is the Vita. The X in the top-right hides the window there and leaves the app running. Minimizing keeps it on the taskbar. **Close Vita Dock** quits. Plugging in a Vita while the app is in the tray opens the stream, with a short loading screen until the picture is there.
+- A keyboard or a controller can run setup and the stream. Arrows or the D-pad move a highlight. Enter or A uses it. Tab or the menu button opens the **Dock Menu**. The prompts match that device and fade when you click with the mouse.
+- Switch the stream to 60 fps, or keep the 30 fps picture. **AI** can raise that picture to 720p, 1080p, or 1440p. Fit, Fill, and Pixel keep the Vita's shape.
+- **Picture** adds true color, a limited color option, color assist, brightness, contrast, saturation, and sharpness. It also adds CRT filters for older games, Scan, Slot, and Shadow, with a 16:9 or 4:3 frame.
+- Audio comes up with less delay. USB skips Windows noise processing. AUX is the lower-delay path. **Audio Sync** lines the sound up with the picture. **Mix** makes that same audio louder and wider. The app has its own UI sounds, and **Mute System Sounds** turns them off.
+- **Rec** records the picture you are seeing, including the AI upscale and color, as an MP4 at 30 or 60 fps. A control above Rec sets the recording resolution: Current, Native, 720, 1080, or 1440. **Picture** can include or leave out the CRT filters in recordings and screenshots. Setup opens the recordings folder and the screenshots folder, and you can point each one somewhere else.
+- **UI** hides the on-screen controls. While recording, the timer stays on screen, including in the top-left when the UI is off. **Disconnect** leaves the picture. **Forget saved device** lets you pick the camera again.
+- Full-screen fills the screen in a window. Right-click the picture, or open **Picture**, to project the stream fullscreen on another monitor. **Open on this display** chooses the screen Vita Dock uses when it starts.
+- PS Vita and PSP join the waiting-screen themes. The waiting screen sits closer to a PlayStation console. A couple of extra themes can show up.
+- The setup page can tell you when a newer release exists, and **Report Issues** opens a GitHub issue. The app still does not download or replace itself.
+- A 64-bit Linux build. The setup steps are in `SETUP.txt` inside that zip.
+
 ## 2.0.0
 
 - The first launch stays on the setup page until you press **Start Stream**. After that, the saved Vita opens on its own, including after a replug.
@@ -14,10 +30,10 @@
 ## 1.0.0
 
 - Opens the saved Vita camera on launch, and reconnects after a replug.
-- Connect chime when the picture comes up.
-- Exclusive full-screen. The buttons and the resolution readout hide until you move the mouse.
-- Fit, Fill, and Integer scaling.
-- Optional sharpen that keeps the Vita's own 960×544 shape.
+- Connect sound when the picture comes up.
+- Full-screen. The buttons and the resolution readout hide until you move the mouse.
+- Fit, Fill, and Pixel scaling.
+- Optional sharpen that keeps the Vita's own shape.
 - USB audio from the Vita, or a 3.5 mm cable into the PC line-in.
-- PS4, PS3, PS5, and plain waiting-screen themes.
+- Console waiting-screen themes and a plain theme.
 - Snapshot of the current frame.

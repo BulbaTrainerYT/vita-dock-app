@@ -1,6 +1,6 @@
 # Vita Dock
 
-Vita Dock shows a PS Vita on a Windows PC over a USB cable. Plug the Vita in and the picture opens on its own. Unplug it and the app waits, then picks the stream back up when the cable returns.
+Vita Dock shows a PS Vita on a Windows PC or a Linux computer over a USB cable. Plug the Vita in and the picture opens on its own. Unplug it and the app waits, then picks the stream back up when the cable returns.
 
 The picture stays on your computer. Nothing is uploaded.
 
@@ -8,21 +8,25 @@ This is an unofficial viewer. It is not affiliated with Sony.
 
 ## What you need
 
-On the PC:
+On the computer:
 
-- Windows 10 or 11
+- Windows 10 or 11, or 64-bit Linux
 - A USB port that can carry data. Charge-only cables and charge-only ports will not show a picture.
-- The Windows build on the [Releases page](https://github.com/BulbaTrainerYT/vita-dock-app/releases): unzip `VitaDock-windows.zip` and run `VitaDock-win32-x64\VitaDock.exe`
+- A build from the [Releases page](https://github.com/BulbaTrainerYT/vita-dock-app/releases)
+
+Windows: unzip `VitaDock-windows.zip` and run `VitaDock-win32-x64\VitaDock.exe`.
+
+Linux: unzip `VitaDock-linux-x64.zip`, read `SETUP.txt`, then run `./VitaDock`.
 
 On the Vita:
 
-- [VitaUSBStream](https://github.com/BMK-Studio/VitaUSBStream), which includes the kernel plugin and the USB Stream Control app (VUS Control). A stock Vita cannot become a USB camera.
+- [VitaUSBStream](https://github.com/BMK-Studio/VitaUSBStream), which includes the `udcd_uvc` kernel plugin and the USB Stream Control app (VUS Control). A stock Vita cannot become a USB camera.
 - The handheld left on, with streaming turned on in USB Stream Control. Sleep, power-off, or leaving that stream off stops the picture.
 
 ## Install it on the Vita
 
 1. Download the latest VitaUSBStream VPK from the [VitaUSBStream releases](https://github.com/BMK-Studio/VitaUSBStream/releases).
-2. Copy the VPK to the Vita and install it with VitaShell. That install adds the kernel plugin and the USB Stream Control app.
+2. Copy the VPK to the Vita and install it with VitaShell. That install adds `udcd_uvc.skprx` and the USB Stream Control app.
 3. Remove any older `udcd_uvc` line from `config.txt` so two USB video plugins are not loaded at once.
 4. If the plugin is not already listed, add it under `*KERNEL` in `ur0:tai/config.txt` (or `ux0:tai/config.txt` if that is the file your other kernel plugins use):
 
@@ -32,60 +36,110 @@ ur0:tai/udcd_uvc.skprx
 ```
 
 5. Reboot the Vita.
-
-The plugin can stay loaded. It does not take over USB until you start the stream.
+6. Open USB Stream Control and turn streaming on before you expect a picture.
 
 ## Start the stream
 
-1. Plug the Vita into the PC with a data USB cable.
-2. On the Vita, open USB Stream Control (VUS Control).
-3. Turn streaming on with the button in that app. Leave the Vita on that screen or return to a game only if the stream stays running.
-4. On the PC, start `VitaDock.exe`. The first time, stay on the setup page and press **Start Stream** when the Vita is plugged in. Allow the camera if Windows asks. Vita Dock remembers that device after this.
-5. If more than one camera is connected, choose the Vita in the device list. A built-in webcam is ignored once the Vita is saved.
+1. Plug the Vita into the computer with a data USB cable.
+2. On the Vita, open USB Stream Control and turn streaming on. Leave the Vita on that screen, or return to a game only if the stream stays running.
+3. Start Vita Dock. The first time, stay on the setup page and press **Start Stream** when the Vita is plugged in. Allow the camera if the computer asks. Vita Dock remembers that device after this.
+4. If more than one camera is connected, choose the Vita in the device list. A built-in webcam is ignored once the Vita is saved.
 
-The PC should see a camera, usually named PSVita. The stream is the Vita's own picture, 960×544.
+The computer should see a camera, usually named PSVita. The stream is the Vita's own picture, 960×544 at 30, or a smaller picture at 60.
 
-The next launch opens that device by itself, including after you unplug and plug the cable back in, as long as USB Stream Control still has the stream on. A short connect chime plays when the picture comes up. Use **Forget saved device** on the waiting screen if you need to pick a different camera.
+After the first successful start, plugging the cable in opens the stream by itself, including when the window is hidden in the tray. A short connect sound plays when the picture comes up. Use **Forget saved device** on the waiting screen if you need to pick a different camera.
+
+## Tray
+
+The first time the app runs, it asks if it should wait in the tray. On Windows that can also start with Windows. On Linux it can start when you sign in. The same choice is a checkbox on the setup page.
+
+The X in the top-right hides the window in the tray and leaves Vita Dock running. The tray icon is the Vita. Plugging in a Vita brings the stream back, after a short loading screen. Minimizing the window keeps it on the taskbar instead of the tray. **Close Vita Dock**, at the bottom of the setup page, quits.
 
 ## Controls
 
-Move the mouse to show the buttons. They fade after a few seconds. The resolution readout in the corner hides the same way.
+Move the mouse to show the buttons. They fade after a few seconds. The readout in the corner hides the same way.
+
+A keyboard or a controller can run the setup page and the stream. The arrows or the D-pad move a highlight. Enter or A uses the highlighted control. Space starts the stream from setup. On the stream, Tab or the controller menu button opens the **Dock Menu**.
+
+The prompts match the keyboard or the controller, whichever you used last. A mouse click fades them.
+
+| Key | What it does |
+| --- | --- |
+| Arrows | Move the highlight |
+| Enter | Use the highlighted control |
+| Space | Start the stream from setup |
+| M | Mute |
+| S | Snapshot |
+| R | Record |
+| F | Full-screen |
+| Tab | Dock Menu |
+| Esc | Leave full-screen, or close Picture and Audio Sync |
+
+**UI** hides the buttons and that readout. The button stays, turns red, and has a slash through the letters. It still fades with the mouse and comes back when you move. While a recording is running with the UI off, a red circle and the timer stay in the top-left corner. While the UI is on, that recording clock is marked in red in the readout.
+
+Right-click the picture, or open **Picture** and pick a monitor, to project that picture fullscreen. Esc, or a right-click on the projector, closes it. The Vita is only opened once, so the projector shows the same picture as the main window.
+
+On the setup page, **Open on this display** chooses which screen Vita Dock uses when it starts. **Report Issues** opens a new GitHub issue.
 
 | Button | What it does |
 | --- | --- |
-| Full-screen | Exclusive full-screen. Press F or Esc to leave. |
-| Fit | Cycles Fit, Fill, and Integer. None of these stretch the picture. Fit letterboxes, Fill crops the edges, and Integer keeps whole pixels. |
-| AI | Sharpens the picture in a 1080p-style pass. The frame stays the Vita's own shape. Turn it off to see the raw camera. |
+| UI | Shows or hides the on-screen controls and the corner readout. |
+| Full-screen | Fills the screen in a window. Press F or Esc to leave. |
+| 30 / 60 low | 960×544 at 30, or a lower-quality 60. |
+| Fit | Cycles Fit, Fill, and Pixel. Fit letterboxes, Fill crops the edges, and Pixel keeps whole pixels. |
+| AI | Cycles a sharper picture at 720, 1080, and 1440, then off. The frame keeps the Vita's own shape. |
+| Picture | Brightness, contrast, saturation, sharpness, CRT overlay, color, filters in captures, and the fullscreen projector. |
 | USB / AUX | Picks the audio source. See below. |
-| Volume | Output level for the selected source. |
-| Mute | Silences the Vita. The slider stays where you left it. |
+| Volume | Click the speaker to mute. Hover it to change the level. |
 | Snapshot | Saves the current frame. |
-| Rec | Records the Vita picture and the audio you are hearing. Press again, or press R, to stop and save. |
+| Rec | Records the picture and the audio you are hearing. Press again, or press R, to stop and save. |
 
-Waiting-screen themes are PS4 (default), PS3, PS5, PS2, PS1, and a plain dark theme. The choice is remembered. The theme button is not shown once the picture is live.
+Waiting-screen themes are Default, PS1, PS2, PS3, PS4 (the starting choice), PS5, PS Vita, and PSP. The choice is remembered. The theme button is not shown once the picture is live. Setup text on PS1 and PS2 has a thin black outline so it stays readable. A couple of extra themes can show up.
+
+## Picture
+
+**AI** can raise the Vita picture to 720p, 1080p, or 1440p without stretching it.
+
+**Picture** is where the rest of the image controls live.
+
+- True color, or limited color.
+- Color assist.
+- Brightness, contrast, saturation, and sharpness.
+- CRT filters for older games: Scan, Slot, and Shadow, in a 16:9 or 4:3 frame.
+- A choice to include those filters in screenshots and recordings.
+- A fullscreen projector onto another monitor.
 
 ## Audio
 
 USB and AUX are separate. Only the one you pick is played.
 
-**USB.** Uses the microphone that belongs to the same Vita device, with Windows noise processing turned off. USB Stream Control has to be streaming for that device to appear. If the status says there is no USB audio, use AUX.
+**USB.** Uses the microphone that belongs to the same Vita device. On Windows, Vita Dock turns the usual noise processing off. USB Stream Control has to be streaming for that device to appear. If the status says there is no USB audio, use AUX.
 
-**AUX.** Plug a 3.5 mm cable from the Vita headphone jack into the PC line-in or headset jack. Choose AUX, then pick that input in the device list. This skips the USB audio path, so it is the lower-delay option on a handheld PC.
+**AUX.** Plug a 3.5 mm cable from the Vita headphone jack into the computer's line-in or headset jack. Choose AUX, then pick that input. This skips the USB audio path, so it is the lower-delay option on a handheld PC.
 
-The connect chime is not affected by the volume slider. **Mute Connection Chime** under **Start Stream** turns that sound off. The choice is remembered.
+**Audio Sync** nudges the sound earlier or later. **Mix On** / **Mix Off** is a louder, wider playback of the same audio. A recording hears what you hear, including Mix and the volume.
+
+**Mute System Sounds**, under **Start Stream**, turns the app's own clicks and chimes on or off. The button shows a speaker, or a muted speaker when they are off. The choice is remembered.
 
 ## Recording
 
-**Rec** saves the Vita's picture and whichever audio source is playing (USB or AUX), at the current volume. The on-screen buttons are not in the file. Press **Rec** again, or press R, to stop. The Windows app writes the clip to the Videos folder, in a folder named Vita Dock. The corner readout shows `REC` and the length while it is recording, then `Saved`.
+**Rec** saves an MP4 of the picture you are seeing and whichever audio source is playing (USB or AUX), at the current volume. That includes the AI upscale and the color settings. The on-screen buttons are not in the file. The frame rate follows the stream, 30 or 60.
+
+The control above **Rec** sets the recording resolution without changing the live picture: **Current** (follows the AI level), **Native**, **720**, **1080**, or **1440**. **Picture** can include the CRT filters in that file and in screenshots, or leave them out.
+
+Press **Rec** again, or press R, to stop. Clips go to the Videos folder, in a folder named Vita Dock, unless you pick another folder from the setup page. Screenshots have their own folder under Pictures. The setup page can open either folder. The corner readout shows the recording clock in red while it is recording. If the UI is hidden, the red dot and the timer stay.
+
+On a lighter computer, the saved file may be encoded a step smaller so the conversion can finish. The resolution you picked is kept when the machine can encode it.
 
 ## Updates
 
-The setup page shows the version under **USB VIDEO**. **GitHub** at the bottom of that page opens this repository. Download a newer zip from the [Releases page](https://github.com/BulbaTrainerYT/vita-dock-app/releases). Vita Dock does not download or replace itself. What changed is in [CHANGELOG.md](CHANGELOG.md).
+The setup page shows **Version 3.0.0** under **USB VIDEO**, next to a link that opens the [Releases page](https://github.com/BulbaTrainerYT/vita-dock-app/releases). The app can tell you if a newer release exists. It does not download or replace itself. What changed is in [CHANGELOG.md](CHANGELOG.md).
 
 ## If the picture does not appear
 
 - The cable has to carry data. Try another cable and another USB port.
-- The Vita has to be on, the plugin has to be under `*KERNEL`, and streaming has to be turned on in USB Stream Control.
+- The Vita has to be on, `udcd_uvc` has to be the only USB video plugin under `*KERNEL`, and streaming has to be turned on in USB Stream Control.
 - Another program may be holding the camera. Close it and start Vita Dock again.
 - Pick the PSVita camera yourself if the list shows several devices.
-- A black frame with the plugin loaded usually means the Vita is asleep or the screen is off.
+- A black frame with the stream turned on usually means the Vita is asleep or the screen is off.
+- On Linux, your user needs the `video` group. The steps are in `SETUP.txt` inside the Linux zip.
