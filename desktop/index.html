@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vita Dock</title>
+    <link rel="stylesheet" href="./app.css" />
+    <style>
+      html, body, #root {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #07080c;
+      }
+      #root { position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      window.__VITA_DOCK_DESKTOP__ = true;
+      window.addEventListener("error", function (event) {
+        var text = event.error && event.error.stack ? event.error.stack : String(event.message);
+        var box = document.createElement("pre");
+        box.textContent = text;
+        box.style.cssText =
+          "position:fixed;inset:16px;overflow:auto;color:#e7eef8;background:#07080c;font:14px/1.4 ui-monospace,monospace;z-index:9";
+        document.body.appendChild(box);
+      });
+    </script>
+    <script src="./app.js"></script>
+  </body>
+</html>

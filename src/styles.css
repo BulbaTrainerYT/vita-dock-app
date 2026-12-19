@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: #07080c;
+  --color-surface: #12161e;
+  --color-fg: #e7eef8;
+  --color-muted: #8d98ab;
+  --color-primary: #3d9eff;
+  --color-live: #3ddea8;
+  --color-border: #2a3344;
+  --radius-lg: 1rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #root {
+    position: relative;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes pad-loader {
+  0%,
+  70%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+}
+
+.pad-loader-mark {
+  display: inline-flex;
+  color: #fff;
+  animation: pad-loader 1.2s ease-in-out infinite;
+}
+
+@keyframes mix-flash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.78);
+    filter: drop-shadow(0 0 0 rgba(90, 255, 160, 0));
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 22px rgba(70, 255, 150, 0.85));
+  }
+  46% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 18px rgba(70, 255, 150, 0.55));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.08);
+    filter: drop-shadow(0 0 6px rgba(70, 255, 150, 0));
+  }
+}
+
+.mix-flash {
+  animation: mix-flash 1.15s ease-out forwards;
+}
+
+@keyframes mix-flash-text {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.78);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  46% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+.mix-flash-text {
+  margin: 0;
+  color: #fff;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  text-shadow:
+    -2px 0 0 #081018,
+    2px 0 0 #081018,
+    0 -2px 0 #081018,
+    0 2px 0 #081018,
+    0 0 18px rgba(0, 0, 0, 0.85);
+  animation: mix-flash-text 1.15s ease-out forwards;
+}
+
+.dock-note {
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+}
+
+[data-nav] {
+  scroll-margin: 1.25rem;
+}

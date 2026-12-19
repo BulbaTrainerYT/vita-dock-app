@@ -143,3 +143,14 @@ The setup page shows **Version 3.0.0** under **USB VIDEO**, next to a link that 
 - Pick the PSVita camera yourself if the list shows several devices.
 - A black frame with the stream turned on usually means the Vita is asleep or the screen is off.
 - On Linux, your user needs the `video` group. The steps are in `SETUP.txt` inside the Linux zip.
+
+## Build from source
+
+The desktop app is built from this repository.
+
+```bash
+npm install
+npm run build:desktop
+```
+
+That writes `desktop/app.js` and `desktop/app.css`. The `desktop` folder is the Electron app. The release builds use Electron 35.7.5.
