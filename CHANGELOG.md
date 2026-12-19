@@ -3,11 +3,13 @@
 ## 2.0.0
 
 - The first launch stays on the setup page until you press **Start Stream**. After that, the saved Vita opens on its own, including after a replug.
-- **Rec** records the Vita picture and the audio you are hearing. Press it again, or press R, to stop. Clips save to `Videos\Vita Dock`. The on-screen buttons are not in the file.
-- **Mute** silences the Vita and leaves the volume slider where it is. **Mute Connection Chime** is separate and only turns off the sound that plays when the picture connects.
-- Fit and Fill keep the Vita's shape. Fill crops the edges instead of stretching the frame. The AI pass still sharpens without changing that shape.
-- PS1 and PS2 waiting-screen themes, next to PS4, PS3, PS5, and the plain theme. The choice is remembered. Setup text on PS1 and PS2 has an outline so it stays readable.
-- The setup page shows **Version 2.0.0** and a **GitHub** link. The app does not check for or download updates.
+- **Rec** records the Vita picture and the audio you are hearing. Press it again, or press R, to stop. Clips save to `Videos\Vita Dock`. The on-screen buttons are not in the file. The corner shows REC and the length, then Saved.
+- **Mute** silences the Vita and leaves the volume slider where it is.
+- **Mute Connection Chime** turns off the sound that plays when the picture connects. The volume slider does not change that chime.
+- Fit and Fill keep the Vita's shape. Fit letterboxes. Fill crops the edges instead of stretching the frame.
+- PS1 and PS2 waiting-screen themes, next to PS4, PS3, PS5, and the plain theme. The choice is remembered.
+- The setup page shows the version and a GitHub link. The app does not download or replace itself.
+- A 64-bit Linux build. The setup steps are in `SETUP.txt` inside that zip.
 
 ## 1.0.0
 
