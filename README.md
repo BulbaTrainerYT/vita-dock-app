@@ -6,6 +6,10 @@ The picture stays on your computer. Nothing is uploaded.
 
 This is an unofficial viewer. It is not affiliated with Sony.
 
+The setup page waits here until the Vita picture is ready.
+
+![Vita Dock setup screen, waiting for a Vita](screenshots/setup-waiting.png)
+
 ## What you need
 
 On the computer:
@@ -44,6 +48,10 @@ ur0:tai/udcd_uvc.skprx
 2. On the Vita, open USB Stream Control and turn streaming on. Leave the Vita on that screen, or return to a game only if the stream stays running.
 3. Start Vita Dock. The first time, stay on the setup page and press **Start Stream** when the Vita is plugged in. Allow the camera if the computer asks. Vita Dock remembers that device after this.
 4. If more than one camera is connected, choose the Vita in the device list. A built-in webcam is ignored once the Vita is saved.
+
+The rest of that page is where you start the stream, mute the app's own sounds, report an issue, and open the folders for recordings and screenshots.
+
+![Setup page with Start Stream, folders, and the Vita camera](screenshots/setup-controls.png)
 
 The computer should see a camera, usually named PSVita. The stream is the Vita's own picture, 960×544 at 30, or a smaller picture at 60.
 
