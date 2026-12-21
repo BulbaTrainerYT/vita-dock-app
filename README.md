@@ -63,6 +63,8 @@ The first time the app runs, it asks if it should wait in the tray. On Windows t
 
 The X in the top-right hides the window in the tray and leaves Vita Dock running. The tray icon is the Vita. Plugging in a Vita brings the stream back, after a short loading screen. Minimizing the window keeps it on the taskbar instead of the tray. **Close Vita Dock**, at the bottom of the setup page, quits.
 
+![Vita Dock in the Windows hidden icons tray](screenshots/windows-tray.png)
+
 ## Controls
 
 Move the mouse to show the buttons. They fade after a few seconds. The readout in the corner hides the same way.
