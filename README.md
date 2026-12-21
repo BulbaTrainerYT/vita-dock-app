@@ -131,6 +131,10 @@ The Slot filter on a 4:3 game.
 
 ![Slot CRT filter on a 4:3 game](screenshots/crt-slot-hall.png)
 
+The Shadow filter on a 4:3 game.
+
+![Shadow CRT filter on a 4:3 game](screenshots/crt-shadow-yard.png)
+
 ## Audio
 
 USB and AUX are separate. Only the one you pick is played.
