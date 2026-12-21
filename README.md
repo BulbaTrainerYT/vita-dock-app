@@ -213,3 +213,35 @@ ux0:tai/VitaPresence.skprx
 
 Unplugging the USB cable does not clear the Discord status. Closing VitaPresence, or the Vita leaving the network, does. Vita games, homebrew, and PSP or PS1 games in Adrenaline can show. This is their project, not part of Vita Dock, and it is not affiliated with Sony or Discord.
 
+## Bluetooth Controllers
+
+This is optional, and it is not part of Vita Dock. [VitaControl](https://github.com/Hydr8gon/VitaControl) lets a hacked Vita use a Bluetooth gamepad. The Vita plays the game. The pad is only the buttons. Vita Dock does not install the plugin, and the USB picture does not need it.
+
+You need HENkaku and taiHEN. Take out older controller plugins first if they are listed: `ds3vita`, `ds4vita`, `ds34vita`, and `X1Vita`. Two Bluetooth controller plugins at once will fight, and neither pad will behave. Leave `udcd_uvc` in place. That one is the picture.
+
+VitaControl supports a DualShock 3, DualShock 4, DualSense, DualSense Edge, Xbox One pad, and a Switch Pro Controller. The current build is the rolling release, [vitacontrol.zip](https://github.com/Hydr8gon/VitaControl/releases/download/release/vitacontrol.zip), from the [releases page](https://github.com/Hydr8gon/VitaControl/releases).
+
+1. Unzip `vitacontrol.zip` and copy `vitacontrol.skprx` to `ur0:tai/` with VitaShell, over USB or FTP. If your plugins live in `ux0:tai/`, put it there instead.
+2. Open the config taiHEN actually reads. That is `ux0:tai/config.txt` when that file exists, and `ur0:tai/config.txt` otherwise. Add the plugin under `*KERNEL`, with the path that matches where you copied the file.
+
+```txt
+*KERNEL
+ur0:tai/vitacontrol.skprx
+```
+
+3. Reboot the Vita. A kernel plugin loads only at boot.
+4. On the Vita, open Settings, then Devices, then Bluetooth Devices. Turn Bluetooth on.
+5. Put the controller in pairing:
+   - DualShock 4: hold Share and the PS button until the light bar flashes.
+   - DualSense or DualSense Edge: hold Create and the PS button until the light bar flashes.
+   - DualShock 3: hold the PS button until the lights flash.
+   - Xbox One: hold the pair button on the top until the Xbox button blinks quickly.
+   - Switch Pro Controller: hold the small sync button on the top until the lights slide.
+6. When the Vita lists the controller, connect to it.
+
+The first connection often pairs, then does nothing. The buttons, sticks, or shoulders sit dead. That first link is only the Bluetooth handshake. Reboot the Vita once after that first successful pair so the controller driver finishes loading. Turn the controller on again after the reboot. It should reconnect without pairing from scratch.
+
+If it is still dead after that reboot, turn Bluetooth off and on, forget the controller in the list, pair it again, and reboot one more time. Do not keep the old ds3, ds4, or Xbox plugins installed while you test.
+
+After that, turning the controller on is enough. You do not pair it every time. This is Hydr8gon's project, not part of Vita Dock, and it is not affiliated with Sony, Microsoft, or Nintendo.
+
