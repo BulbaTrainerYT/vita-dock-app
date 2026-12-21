@@ -42,34 +42,6 @@ ur0:tai/udcd_uvc.skprx
 5. Reboot the Vita.
 6. Open USB Stream Control and turn streaming on before you expect a picture.
 
-## Optional: show the game on Discord
-
-This is not part of Vita Dock, and it is not required for the picture. [VitaPresence](https://github.com/AegiosOT/VitaDiscordPresence) is a separate plugin and tray app. The plugin tells the computer which game is open. The tray app tells the Discord desktop app. Friends then see the game name, artwork, and how long it has been running.
-
-The USB stream cannot do this by itself. The picture is only the screen. Vita Dock does not install the plugin and does not talk to Discord.
-
-You need a Vita with HENkaku and taiHEN, the Vita and the computer on the same Wi-Fi, and the Discord desktop app running and signed in. Discord in a browser cannot show this. VitaPresence's published apps are for Windows and Mac. There is no Linux build on their [2.0.0 release](https://github.com/AegiosOT/VitaDiscordPresence/releases/tag/v2.0.0).
-
-Their own plugin steps are in the [VitaPresence setup](https://github.com/AegiosOT/VitaDiscordPresence/blob/master/mac/README.md#2-install-the-plugin-on-the-vita).
-
-1. Download `VitaPresence.skprx`. Use [v1.1 from their releases](https://github.com/AegiosOT/VitaDiscordPresence/releases) if that file is listed. It also sends the PlayStation Store content ID, which is how the store picture is chosen. If it is not listed, the original [v1.0 plugin](https://github.com/Electry/VitaPresence/releases/download/v1.0.0/VitaPresence.skprx) still works. The app then looks the game up by name. Replacing the old file is enough when you update.
-2. Copy `VitaPresence.skprx` to `ux0:tai/` with VitaShell, over USB or FTP.
-3. Open the taiHEN config the Vita actually uses. That is `ux0:tai/config.txt` when that file exists, and `ur0:tai/config.txt` otherwise. Add the plugin under `*KERNEL`. Leave the USB video plugin there too.
-
-```txt
-*KERNEL
-ux0:tai/VitaPresence.skprx
-```
-
-4. Reboot the Vita. A kernel plugin loads only at boot.
-5. On the computer, install the Discord desktop app and leave it running.
-6. Install the VitaPresence tray app from the same [2.0.0 release](https://github.com/AegiosOT/VitaDiscordPresence/releases/tag/v2.0.0):
-   - Windows: [VitaPresence-2.0.0-windows-x64.zip](https://github.com/AegiosOT/VitaDiscordPresence/releases/download/v2.0.0/VitaPresence-2.0.0-windows-x64.zip). Unzip it and run `VitaPresence.exe`. It sits in the notification area. Windows on ARM uses [the arm64 zip](https://github.com/AegiosOT/VitaDiscordPresence/releases/download/v2.0.0/VitaPresence-2.0.0-windows-arm64.zip) instead.
-   - Mac: [VitaPresence-2.0.0-macOS.zip](https://github.com/AegiosOT/VitaDiscordPresence/releases/download/v2.0.0/VitaPresence-2.0.0-macOS.zip). Move `VitaPresence.app` to Applications. macOS 13 or later. Allow local network access when macOS asks. That is how it finds the Vita.
-7. Wake the Vita and open a game. The first search can take a few seconds. After that it asks the Vita directly. You do not create a Discord application, and you do not type an address.
-
-Unplugging the USB cable does not clear the Discord status. Closing VitaPresence, or the Vita leaving the network, does. Vita games, homebrew, and PSP or PS1 games in Adrenaline can show. This is their project, not part of Vita Dock, and it is not affiliated with Sony or Discord.
-
 ## Start the stream
 
 1. Plug the Vita into the computer with a data USB cable.
@@ -210,3 +182,34 @@ npm run build:desktop
 ```
 
 That writes `desktop/app.js` and `desktop/app.css`. The `desktop` folder is the Electron app. The release builds use Electron 35.7.5.
+
+## Discord Presence
+
+This is not part of Vita Dock, and it is not required for the picture. [VitaPresence](https://github.com/AegiosOT/VitaDiscordPresence) is a separate plugin and tray app. The plugin tells the computer which game is open. The tray app tells the Discord desktop app. Friends then see the game name, artwork, and how long it has been running.
+
+![Discord showing Touch My Katamari on a PlayStation Vita, with the time played](screenshots/discord-presence.png)
+
+The USB stream cannot do this by itself. The picture is only the screen. Vita Dock does not install the plugin and does not talk to Discord.
+
+You need a Vita with HENkaku and taiHEN, the Vita and the computer on the same Wi-Fi, and the Discord desktop app running and signed in. Discord in a browser cannot show this. VitaPresence's published apps are for Windows and Mac. There is no Linux build on their [2.0.0 release](https://github.com/AegiosOT/VitaDiscordPresence/releases/tag/v2.0.0).
+
+Their own plugin steps are in the [VitaPresence setup](https://github.com/AegiosOT/VitaDiscordPresence/blob/master/mac/README.md#2-install-the-plugin-on-the-vita).
+
+1. Download `VitaPresence.skprx`. Use [v1.1 from their releases](https://github.com/AegiosOT/VitaDiscordPresence/releases) if that file is listed. It also sends the PlayStation Store content ID, which is how the store picture is chosen. If it is not listed, the original [v1.0 plugin](https://github.com/Electry/VitaPresence/releases/download/v1.0.0/VitaPresence.skprx) still works. The app then looks the game up by name. Replacing the old file is enough when you update.
+2. Copy `VitaPresence.skprx` to `ux0:tai/` with VitaShell, over USB or FTP.
+3. Open the taiHEN config the Vita actually uses. That is `ux0:tai/config.txt` when that file exists, and `ur0:tai/config.txt` otherwise. Add the plugin under `*KERNEL`. Leave the USB video plugin there too.
+
+```txt
+*KERNEL
+ux0:tai/VitaPresence.skprx
+```
+
+4. Reboot the Vita. A kernel plugin loads only at boot.
+5. On the computer, install the Discord desktop app and leave it running.
+6. Install the VitaPresence tray app from the same [2.0.0 release](https://github.com/AegiosOT/VitaDiscordPresence/releases/tag/v2.0.0):
+   - Windows: [VitaPresence-2.0.0-windows-x64.zip](https://github.com/AegiosOT/VitaDiscordPresence/releases/download/v2.0.0/VitaPresence-2.0.0-windows-x64.zip). Unzip it and run `VitaPresence.exe`. It sits in the notification area. Windows on ARM uses [the arm64 zip](https://github.com/AegiosOT/VitaDiscordPresence/releases/download/v2.0.0/VitaPresence-2.0.0-windows-arm64.zip) instead.
+   - Mac: [VitaPresence-2.0.0-macOS.zip](https://github.com/AegiosOT/VitaDiscordPresence/releases/download/v2.0.0/VitaPresence-2.0.0-macOS.zip). Move `VitaPresence.app` to Applications. macOS 13 or later. Allow local network access when macOS asks. That is how it finds the Vita.
+7. Wake the Vita and open a game. The first search can take a few seconds. After that it asks the Vita directly. You do not create a Discord application, and you do not type an address.
+
+Unplugging the USB cable does not clear the Discord status. Closing VitaPresence, or the Vita leaving the network, does. Vita games, homebrew, and PSP or PS1 games in Adrenaline can show. This is their project, not part of Vita Dock, and it is not affiliated with Sony or Discord.
+
