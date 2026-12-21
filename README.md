@@ -106,11 +106,7 @@ Waiting-screen themes are Default, PS1, PS2, PS3, PS4 (the starting choice), PS5
 
 ## Picture
 
-**AI** can raise the Vita picture to 720p, 1080p, or 1440p without stretching it. These are the live stream at 1080.
-
-![Vita LiveArea in Vita Dock at 1080](screenshots/stream-1080-livearea.png)
-
-![A game in Vita Dock at 1080](screenshots/stream-1080-game.png)
+**AI** can raise the Vita picture to 720p, 1080p, or 1440p without stretching it.
 
 **Picture** is where the rest of the image controls live.
 
