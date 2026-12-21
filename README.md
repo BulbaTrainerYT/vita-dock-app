@@ -121,11 +121,15 @@ Waiting-screen themes are Default, PS1, PS2, PS3, PS4 (the starting choice), PS5
 - A choice to include those filters in screenshots and recordings.
 - A fullscreen projector onto another monitor.
 
-The CRT filters on a 4:3 game.
+The Scan filter on a 4:3 game.
 
-![CRT filter on a 4:3 game](screenshots/crt-4x3-path.png)
+![Scan CRT filter on a 4:3 game](screenshots/crt-scan-path.png)
 
-![CRT filter, closer on the same game](screenshots/crt-4x3-castle.png)
+![Scan CRT filter, closer on the same game](screenshots/crt-scan-castle.png)
+
+The Slot filter on a 4:3 game.
+
+![Slot CRT filter on a 4:3 game](screenshots/crt-slot-hall.png)
 
 ## Audio
 
