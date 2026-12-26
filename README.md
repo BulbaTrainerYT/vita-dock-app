@@ -49,7 +49,7 @@ ur0:tai/udcd_uvc.skprx
 3. Start Vita Dock. The first time, stay on the setup page and press **Start Stream** when the Vita is plugged in. Allow the camera if the computer asks. Vita Dock remembers that device after this.
 4. If more than one camera is connected, choose the Vita in the device list. A built-in webcam is ignored once the Vita is saved.
 
-The rest of that page is where you start the stream, mute the app's own sounds, report an issue, and open the folders for recordings and screenshots.
+The rest of that page is where you start the stream, mute the app's own sounds, report an issue, and open the folders for recordings and screenshots. **Last Session** shows how long the last live picture stayed up. That clock only counts while the Vita picture is on screen. **Theme Animations**, under the display picker, turns the waiting-screen motion on or off.
 
 ![Setup page with Start Stream, folders, and the Vita camera](screenshots/setup-controls.png)
 
@@ -59,9 +59,7 @@ After the first successful start, plugging the cable in opens the stream by itse
 
 ## Tray
 
-The first time the app runs, it asks if it should wait in the tray. On Windows that can also start with Windows. On Linux it can start when you sign in. The same choice is a checkbox on the setup page.
-
-The X in the top-right hides the window in the tray and leaves Vita Dock running. The tray icon is the Vita. Plugging in a Vita brings the stream back, after a short loading screen. Minimizing the window keeps it on the taskbar instead of the tray. **Close Vita Dock**, at the bottom of the setup page, quits.
+Minimize sends the window to the tray. That button is on the setup page, next to the X, and on the stream. The tray icon is the Vita. Plugging in a Vita brings the stream back, after a short loading screen. The X asks **Close Vita Dock?** and quits if you say yes. **Close Vita Dock**, at the bottom of the setup page, quits too. Vita Dock does not start with Windows, and it does not start when you sign in on Linux.
 
 ![Vita Dock in the Windows hidden icons tray](screenshots/windows-tray.png)
 
@@ -85,7 +83,11 @@ The prompts match the keyboard or the controller, whichever you used last. A mou
 | Tab | Dock Menu |
 | Esc | Leave full-screen, or close Picture and Audio Sync |
 
-**UI** hides the buttons and that readout. The button stays, turns red, and has a slash through the letters. It still fades with the mouse and comes back when you move. While a recording is running with the UI off, a red circle and the timer stay in the top-left corner. While the UI is on, that recording clock is marked in red in the readout.
+**Quick Menu** is on the stream. It holds Screenshot, Video Clip, Marker, Captures, Camera, and Output. Opening it, or the Dock Menu, ducks the game audio and dims the picture until it closes. Scrolling a menu, or dragging its scrollbar, keeps the controls on screen.
+
+Captures can be deleted from the gallery. The X on a thumbnail asks first. Discord opens the Discord app with the file ready to paste. YouTube and Drive open that site and the folder with the file selected.
+
+**Picture** hides the buttons and the readout. That control is a red **UI** button. When the UI is off, an eye button brings it back. It still fades with the mouse and comes back when you move. While a recording is running with the UI off, a red circle and the timer stay in the top-left corner. While the UI is on, that recording clock is marked in red in the readout.
 
 Right-click the picture, or open **Picture** and pick a monitor, to project that picture fullscreen. Esc, or a right-click on the projector, closes it. The Vita is only opened once, so the projector shows the same picture as the main window.
 
@@ -93,11 +95,11 @@ On the setup page, **Open on this display** chooses which screen Vita Dock uses 
 
 | Button | What it does |
 | --- | --- |
-| UI | Shows or hides the on-screen controls and the corner readout. |
-| Full-screen | Fills the screen in a window. Press F or Esc to leave. |
+| UI | In Picture. Hides the on-screen controls and the corner readout. An eye button brings them back. |
+| Full-screen | An icon. Fills the screen in a window. Press F or Esc to leave. |
 | 30 / 60 low | 960×544 at 30, or a lower-quality 60. |
 | Fit | Cycles Fit, Fill, and Pixel. Fit letterboxes, Fill crops the edges, and Pixel keeps whole pixels. |
-| AI | Cycles a sharper picture at 720, 1080, and 1440, then off. The frame keeps the Vita's own shape. |
+| AI | A spark icon. Cycles a sharper picture at 720, 1080, and 1440, then off. The frame keeps the Vita's own shape. |
 | Picture | Brightness, contrast, saturation, sharpness, CRT overlay, color, filters in captures, and the fullscreen projector. |
 | USB / AUX | Picks the audio source. See below. |
 | Volume | Click the speaker to mute. Hover it to change the level. |
@@ -117,7 +119,7 @@ Waiting-screen themes are Default, PS1, PS2, PS3, PS4 (the starting choice), PS5
 **Picture** is where the rest of the image controls live.
 
 - True color, or limited color.
-- Color assist.
+- Color assist. It starts off.
 - Brightness, contrast, saturation, and sharpness.
 - CRT filters for older games: Scan, Slot, and Shadow, in a 16:9 or 4:3 frame.
 - A choice to include those filters in screenshots and recordings.
@@ -141,9 +143,11 @@ The Shadow filter on a 4:3 game.
 
 USB and AUX are separate. Only the one you pick is played.
 
-**USB.** Uses the microphone that belongs to the same Vita device. On Windows, Vita Dock turns the usual noise processing off. USB Stream Control has to be streaming for that device to appear. If the status says there is no USB audio, use AUX.
+**USB.** Uses the microphone that belongs to the same Vita device. On Windows, Vita Dock turns the usual noise processing off. USB Stream Control has to be streaming for that device to appear. If the status says there is no USB audio, use AUX. The microphone button on the stream opens this list.
 
 **AUX.** Plug a 3.5 mm cable from the Vita headphone jack into the computer's line-in or headset jack. Choose AUX, then pick that input. This skips the USB audio path, so it is the lower-delay option on a handheld PC.
+
+**Output**, in Quick Menu, picks the speakers. Default is first. A missing device falls back.
 
 **Audio Sync** nudges the sound earlier or later. **Mix On** / **Mix Off** is a louder, wider playback of the same audio. A recording hears what you hear, including Mix and the volume.
 
@@ -161,7 +165,7 @@ On a lighter computer, the saved file may be encoded a step smaller so the conve
 
 ## Updates
 
-The setup page shows **Version 3.0.0** under **USB VIDEO**, next to a link that opens the [Releases page](https://github.com/BulbaTrainerYT/vita-dock-app/releases). The app can tell you if a newer release exists. It does not download or replace itself. What changed is in [CHANGELOG.md](CHANGELOG.md).
+The setup page shows **Version 3.5.0** under **USB VIDEO**, next to a link that opens the [Releases page](https://github.com/BulbaTrainerYT/vita-dock-app/releases). The app can tell you if a newer release exists. It does not download or replace itself. What changed is in [CHANGELOG.md](CHANGELOG.md).
 
 ## If the picture does not appear
 
