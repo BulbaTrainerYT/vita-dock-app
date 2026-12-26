@@ -53,7 +53,7 @@ The rest of that page is where you start the stream, mute the app's own sounds, 
 
 ![Setup page with Start Stream, folders, and the Vita camera](screenshots/setup-controls.png)
 
-The computer should see a camera, usually named PSVita. The stream is the Vita's own picture, 960×544 at 30, or a smaller picture at 60.
+The computer should see a camera, usually named PSVita. The stream is the Vita's own picture, 960×544 at 30, or a smaller picture at 60. The picture is drawn straight from the camera, one frame at a time, instead of waiting on a video player. That is the lower-delay path. If the computer cannot do it, the picture falls back to the video player.
 
 After the first successful start, plugging the cable in opens the stream by itself, including when the window is hidden in the tray. A short connect sound plays when the picture comes up. Use **Forget saved device** on the waiting screen if you need to pick a different camera.
 
