@@ -7,7 +7,7 @@
 - The microphone button opens the audio-source list above the bar. Speaker output is in Quick Menu, with Default first. A missing device falls back.
 - **Last Session** on the setup page shows how long the last live picture stayed up. That clock only counts while the Vita picture is on screen.
 - **Theme Animations** sits under the display picker. Turning it off freezes the waiting-screen animation in place.
-- The corner readout shows resolution, frame rate, F1 or F2, and the upscale. The window buttons stay on that same line.
+- The live picture is drawn straight from the camera, one frame at a time, which cuts the delay. If that path is missing, it falls back to the video player.
 - **Picture** is where the UI is hidden. That control is the red **UI** button. When the UI is off, an eye button brings it back.
 - Color assist starts off.
 - Full-screen is an icon. AI upscale uses a spark icon.
