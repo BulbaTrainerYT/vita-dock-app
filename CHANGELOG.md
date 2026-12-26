@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.5.0
+
+- Vita Dock no longer starts with Windows, and it no longer starts when you sign in on Linux. Minimize sends the window to the tray. The X asks **Close Vita Dock?** and quits if you say yes. The tray icon is still the Vita, and plugging in a Vita while the window is hidden still opens the stream.
+- **Quick Menu** holds screenshots, clips, markers, the camera, and the speaker output. Opening Quick Menu or the Dock Menu ducks the game audio and dims the picture until it closes.
+- The microphone button opens the audio-source list above the bar. Speaker output is in Quick Menu, with Default first. A missing device falls back.
+- **Last Session** on the setup page shows how long the last live picture stayed up. That clock only counts while the Vita picture is on screen.
+- **Theme Animations** sits under the display picker. Turning it off freezes the waiting-screen animation in place.
+- The corner readout shows resolution, frame rate, F1 or F2, and the upscale. The window buttons stay on that same line.
+- **Picture** is where the UI is hidden. That control is the red **UI** button. When the UI is off, an eye button brings it back.
+- Color assist starts off.
+- Full-screen is an icon. AI upscale uses a spark icon.
+- Captures can be deleted from the gallery. The X on a thumbnail asks first.
+- Discord opens the Discord app with the file ready to paste. YouTube and Drive open that site and the folder with the file selected.
+- Scrolling a menu, or dragging its scrollbar, keeps the stream controls on screen. Scrollbars are rounded.
+- Minimizing plays a short sound.
+
 ## 3.0.0
 
 Everything below is new since 2.0.0. That includes 2.5.0, which was never uploaded.
